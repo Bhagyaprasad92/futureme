@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureMe | AI Reflection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo">FutureMe</a>
+            <div class="nav-links">
+                <a href="#how-it-works">How it works</a>
+                <a href="#create">Create</a>
+                <a href="#chat">Chat</a>
+                <a href="#ai-hack">AI Hack</a>
+            </div>
+            <a href="#create" class="btn btn-secondary" style="padding: 6px 14px; font-size: 0.85rem;">Start Now</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div class="hero-content reveal">
+                <span class="pill">Built by Bhagya Prasad</span>
+                <h1 class="hero-title">Meet the version of you who already made it.</h1>
+                <p class="hero-subtitle">FutureMe helps you reflect, plan, and receive advice from the person you are becoming.</p>
+                <div class="hero-btns">
+                    <a href="#create" class="btn btn-primary">Create My FutureMe</a>
+                    <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
+                </div>
+            </div>
+            <div class="hero-visual reveal" style="transition-delay: 0.1s;">
+                <div class="preview-card">
+                    <h3>Message from Future You</h3>
+                    <p>"You are closer than you think. But your current habits need to match your future identity."</p>
+                    <div class="preview-status">
+                        FutureMe generated • 4 seconds ago
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+        <div class="container">
+            <div class="hook-grid">
+                <div class="cupertino-card hook-card reveal">
+                    <span class="pill">01. Vision</span>
+                    <h3>Your goals</h3>
+                    <p>Tell FutureMe what you want to become and define the precise outcome you are chasing.</p>
+                </div>
+                <div class="cupertino-card hook-card reveal" style="transition-delay: 0.1s;">
+                    <span class="pill">02. Reality</span>
+                    <h3>Your fears</h3>
+                    <p>Be honest about what is stopping you right now. AI works best with complete transparency.</p>
+                </div>
+                <div class="cupertino-card hook-card reveal" style="transition-delay: 0.2s;">
+                    <span class="pill">03. Execution</span>
+                    <h3>Your next move</h3>
+                    <p>Get a clear, unbiased message and an execution plan from your future self.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="create">
+        <div class="container">
+            <div class="app-header reveal">
+                <span class="pill">AI Reflection</span>
+                <h2>Build Your Mirror</h2>
+                <p style="color: var(--text-muted);">Fill out the parameters to generate your future identity.</p>
+            </div>
+
+            <div class="cupertino-card app-container reveal">
+                <form id="future-form">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" id="u-name" class="form-control" placeholder="e.g. [Your Name]" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Current Age</label>
+                        <input type="number" id="u-age" class="form-control" placeholder="e.g. 28" required min="10" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label>What is your biggest dream / goal?</label>
+                        <textarea id="u-dream" class="form-control" placeholder="e.g. Building a SaaS startup to $10k MRR" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>What are you struggling with right now?</label>
+                        <textarea id="u-struggle" class="form-control" placeholder="e.g. Perfectionism and fear of launching" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Where do you want to be exactly 1 year from now?</label>
+                        <input type="text" id="u-year" class="form-control" placeholder="e.g. Quitting my job and working full time on my product" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Choose your FutureMe tone</label>
+                        <select id="u-tone" class="form-control">
+                            <option value="Motivational">Motivational</option>
+                            <option value="Brutally Honest">Brutally Honest</option>
+                            <option value="Calm Mentor">Calm Mentor</option>
+                            <option value="CEO Mode">CEO Mode</option>
+                        </select>
+                    </div>
+                    <div id="form-error" class="error-msg">Please fill out all fields before proceeding.</div>
+                    
+                    <button type="submit" id="generate-btn" class="btn btn-primary generate-btn">Generate My FutureMe</button>
+                </form>
+
+                <div id="loading-state" class="loading-state">
+                    <div class="spinner"></div>
+                    <p style="color: var(--text-muted); font-weight: 500;">Creating your future identity...</p>
+                </div>
+
+                <div id="result-card" class="result-card">
+                    <h3 class="result-heading">Message from your FutureMe</h3>
+                    <div id="res-message" class="result-message"></div>
+                    
+                    <div class="result-section">
+                        <h4>Your Future Identity</h4>
+                        <p id="res-identity"></p>
+                    </div>
+                    
+                    <div class="result-section">
+                        <h4>Your Next Moves</h4>
+                        <ul id="res-moves"></ul>
+                    </div>
+                    
+                    <div class="result-section">
+                        <h4>One Habit to Start Today</h4>
+                        <p id="res-habit"></p>
+                    </div>
+                    
+                    <div class="result-section">
+                        <h4>FutureMe Warning</h4>
+                        <p id="res-warning"></p>
+                    </div>
+
+                    <div class="result-section">
+                        <h4>Daily Mantra</h4>
+                        <p id="res-mantra" style="font-style: italic;"></p>
+                    </div>
+
+                    <div class="result-actions">
+                        <button id="copy-btn" class="btn btn-secondary">Copy Result</button>
+                        <button id="regen-btn" class="btn btn-secondary">Regenerate</button>
+                        <button id="start-chat-btn" class="btn btn-primary">Start Chat with FutureMe</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section chat-section" id="chat">
+        <div class="container">
+            <div class="chat-header reveal">
+                <span class="pill">Interactive</span>
+                <h2>Ask your future self anything.</h2>
+            </div>
+            
+            <div class="cupertino-card chat-window reveal" id="chat-container">
+                <div id="chat-messages">
+                    <div class="chat-bubble chat-ai">
+                        I am here. What do you want to ask your future self?
+                    </div>
+                </div>
+                
+                <form id="chat-form" style="display: flex; gap: 12px; margin-top: auto;">
+                    <input type="text" id="chat-input" class="form-control" placeholder="Ask your FutureMe anything..." style="flex-grow: 1;" required>
+                    <button type="submit" id="chat-send-btn" class="btn btn-primary">Send</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="section hack-section" id="ai-hack">
+        <div class="container">
+            <div class="cupertino-card hack-panel reveal">
+                <div class="hack-header">
+                    <span class="pill" style="background: var(--text-main); color: var(--bg-color);">Live Build</span>
+                    <h2>Bhagya Prasad AI Hack</h2>
+                    <p style="color: var(--text-muted); font-size: 1.1rem;">Engineering AI to act as a mirror, not just a tool.</p>
+                </div>
+                
+                <div class="hack-grid">
+                    <div class="hack-item">
+                        <h4>Identity Prompting</h4>
+                        <p>Don't ask AI what to do. Ask it to respond as the future version of you who already solved the problem.</p>
+                    </div>
+                    <div class="hack-item">
+                        <h4>Constraint Prompting</h4>
+                        <p>Add limits like time, budget, energy, and skill level to get practical answers instead of generic theory.</p>
+                    </div>
+                    <div class="hack-item">
+                        <h4>Reverse Fear Prompting</h4>
+                        <p>Ask AI what mistake your future self would passionately warn you about making today.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section final-section">
+        <div class="container reveal">
+            <span class="pill">Personal Growth</span>
+            <h2>You did not just build a page.<br>You built a mirror.</h2>
+            <p>FutureMe turns AI from a generic text generator into a deeply personal growth experience.</p>
+            <button id="share-btn" class="btn btn-primary" style="padding: 16px 32px; font-size: 1.1rem;">Share My FutureMe</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            Bhagya Prasad • FutureMe Live Build
+        </div>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
